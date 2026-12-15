@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pre-Order Your Challenge Shirt — The RUN Challenge</title>
+<meta name="description" content="Reserve your official RUN Challenge shirt. No payment today — pickup or delivery after pre-orders close." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,800;0,900;1,800&family=Archivo+Black&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/styles.css" />
+<script src="/config.js"></script>
+</head>
+<body>
+
+<!-- ======================= HEADER ======================= -->
+<header class="site-header">
+  <a class="logo" href="https://the-run-challenge.raiselysite.com" aria-label="The RUN Challenge — home">
+    <span class="logo-mark">RUN</span><span class="logo-sub">CHALLENGE</span>
+  </a>
+  <nav class="main-nav">
+    <a href="https://the-run-challenge.raiselysite.com">Home</a>
+    <a href="https://the-run-challenge.raiselysite.com/about">About</a>
+    <a href="https://the-run-challenge.raiselysite.com/contact">Contact</a>
+    <a class="nav-cta" href="#preorder">Pre-Order Now</a>
+  </nav>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+</header>
+
+<!-- ======================= HERO ======================= -->
+<section class="hero">
+  <div class="hero-inner">
+    <p class="hero-badge" id="heroBadge"></p>
+    <h1><span id="heroTitleA"></span> <em id="heroTitleHighlight"></em></h1>
+    <p class="hero-sub" id="heroSubtitle"></p>
+    <div class="hero-dates">
+      <div class="date-chip"><span class="date-chip-label">Pre-orders close</span><span id="heroDeadline"></span></div>
+      <div class="date-chip date-chip-alt"><span class="date-chip-label">Ships &amp; pickup opens</span><span id="heroShipping"></span></div>
+    </div>
+    <a class="btn btn-big" href="#preorder" id="heroCta"></a>
+    <p class="hero-no-pay">✔ No payment taken today — this is a reservation only.</p>
+  </div>
+</section>
+
+<!-- ======================= PRODUCT SHOWCASE ======================= -->
+<section class="section" id="shirts">
+  <h2 class="section-title">Matching kit, <em>obviously.</em></h2>
+  <p class="section-sub">Every runner gets the 2027 Challenge shirt, with the RUN logo on the front.</p>
+  <div class="product-grid" id="productGrid"><!-- rendered from config.js --></div>
+  <div class="size-chart-row">
+    <button class="btn btn-ghost" id="openSizeChart">📏 View Size Chart</button>
+  </div>
+</section>
+
+<!-- ======================= PRE-ORDER FORM ======================= -->
+<section class="section section-alt" id="preorder">
+  <h2 class="section-title">Reserve your shirt<em>.</em></h2>
+  <p class="section-sub">Fill in the form — takes under a minute. No credit card required.</p>
+
+  <!-- Customer type selector (also driven by ?mode=team / ?mode=company) -->
+  <div class="mode-tabs" role="tablist" id="modeTabs">
+    <button class="mode-tab active" data-mode="individual" role="tab">👤 Individual<br><small>Ordering for myself</small></button>
+    <button class="mode-tab" data-mode="team" role="tab">👟 Team<br><small>Bulk order for my team</small></button>
+    <button class="mode-tab" data-mode="company" role="tab">🏢 Company<br><small>Bulk order for my company</small></button>
+  </div>
+
+  <!-- Individual-mode callouts for team / company bulk links -->
+  <div class="callout-grid" id="bulkCallouts">
+    <div class="callout-card">
+      <h3>Ordering for a Team?</h3>
+      <p id="bulkMsg1"></p>
+      <a class="btn btn-mailto" id="mailtoTeam" href="#">✉ Email us for a team link</a>
+    </div>
+    <div class="callout-card">
+      <h3>Ordering for a Company?</h3>
+      <p id="bulkMsg2"></p>
+      <a class="btn btn-mailto" id="mailtoCompany" href="#">✉ Email us for a company link</a>
+    </div>
+  </div>
+
+  <form id="orderForm" class="order-form" novalidate>
+    <!-- Contact -->
+    <fieldset>
+      <legend>Your details</legend>
+      <div class="form-row">
+        <label>Full Name *<input type="text" name="full_name" required autocomplete="name" /></label>
+        <label>Email Address *<input type="email" name="email" required autocomplete="email" /></label>
+      </div>
+      <div class="form-row" id="teamRow" hidden>
+        <label>Team Name *<input type="text" name="team_name" placeholder="e.g. Sole Sisters" /></label>
+      </div>
+      <!-- Company fields -->
+      <div id="companyBlock" hidden>
+        <div class="form-row">
+          <label class="company-search-label">Company *
+            <input type="text" id="companySearch" placeholder="🔍 Search participating companies…" autocomplete="off" />
+            <div class="company-dropdown" id="companyDropdown" hidden></div>
+            <label class="check-inline"><input type="checkbox" id="companyNotListed" /> My company isn't listed</label>
+          </label>
+        </div>
+        <div class="form-row">
+          <label>Company Name *<input type="text" name="company_name" id="companyName" disabled /></label>
+        </div>
+        <div class="form-row">
+          <label>Company Address<input type="text" name="company_address" id="companyAddress" disabled /></label>
+          <label>Company Phone<input type="tel" name="company_phone" id="companyPhone" disabled /></label>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Shirt lines -->
+    <fieldset>
+      <legend>Shirts</legend>
+      <div id="shirtLines"></div>
+      <button type="button" class="btn btn-ghost" id="addLineBtn">+ Add another shirt / size</button>
+      <p class="order-total">Total shirts: <strong id="grandTotal">0</strong></p>
+    </fieldset>
+
+    <!-- Pickup / delivery -->
+    <fieldset>
+      <legend>Pickup point / delivery</legend>
+      <label>Pickup point or delivery option *
+        <select name="pickup_point" id="pickupSelect" required>
+          <option value="">— Choose an option —</option>
+        </select>
+      </label>
+      <div class="pickup-note" id="pickupNote" hidden></div>
+      <label id="deliveryAddressRow" hidden>Delivery Address *
+        <input type="text" name="delivery_address" id="deliveryAddress" placeholder="Full address for courier delivery" />
+      </label>
+    </fieldset>
+
+    <!-- Terms -->
+    <label class="check-inline terms">
+      <input type="checkbox" name="terms" id="termsBox" required />
+      <span>I understand this is a pre-order reservation with <strong>no payment taken today</strong>, and I acknowledge the pre-order deadline and shipping / pickup dates above. *</span>
+    </label>
+
+    <div class="form-errors" id="formErrors" hidden></div>
+    <button type="submit" class="btn btn-big btn-submit" id="submitBtn">Submit Pre-Order Reservation</button>
+  </form>
+
+  <!-- Confirmation -->
+  <div id="confirmation" class="confirmation" hidden>
+    <div class="confirmation-card">
+      <div class="confirmation-tick">✔</div>
+      <h2>Pre-order received!</h2>
+      <p class="confirmation-id">Order ID: <strong id="confOrderId"></strong></p>
+      <div id="confSummary"></div>
+      <p class="confirmation-note">We've noted your reservation. No payment has been taken today — we'll be in touch before shirts ship.</p>
+      <button class="btn btn-ghost" id="newOrderBtn">Place another pre-order</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= FOOTER ======================= -->
+<footer class="site-footer">
+  <nav class="footer-nav">
+    <a href="https://the-run-challenge.raiselysite.com">Home</a>
+    <a href="https://the-run-challenge.raiselysite.com/about">About</a>
+    <a href="https://the-run-challenge.raiselysite.com/contact">Contact</a>
+  </nav>
+  <p class="footer-tag">Good things happen when we run together.</p>
+  <p class="footer-copy">© <span id="year"></span> The RUN Challenge · RUN Hong Kong</p>
+</footer>
+
+<!-- Size chart modal -->
+<div class="modal-backdrop" id="sizeChartModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Size chart">
+    <button type="button" class="modal-close" data-close-modal aria-label="Close">✕</button>
+    <h2>Size Chart</h2>
+    <p class="modal-sub">Measurements in centimetres, garment laid flat.</p>
+    <div class="modal-cols">
+      <div><h3>Women's</h3><table id="chartWomens"></table></div>
+      <div><h3>Men's</h3><table id="chartMens"></table></div>
+    </div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
