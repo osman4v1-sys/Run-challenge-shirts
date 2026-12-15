@@ -36,7 +36,7 @@
       titleHighlight: "Challenge shirt",
       subtitle:
         "Every runner gets the 2027 Challenge shirt, with the RUN logo on the front. " +
-        "Reserve yours now — no payment taken today, pay on pickup / delivery.",
+        "Reserve yours now — no payment taken today.",
       deadlineLine: "Pre-orders close: [15 January 2027 — final date TBC]",
       shippingLine: "Shirts ship & pickup points open: [early February 2027 — final date TBC]",
       cta: "Pre-Order Now",
