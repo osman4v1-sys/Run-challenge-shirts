@@ -66,20 +66,15 @@
   buildChart($("#chartMens"), C.sizeChart.mens);
 
   /* Inline size chart (replaces popup) */
-.size-chart-inline {
-  max-width: 880px; margin: 0 auto; background: #fff;
-  border: 2px solid var(--ink); border-radius: var(--radius);
-  padding: 30px; box-shadow: var(--shadow);
-}
-.size-chart-title { text-align: center; font-size: 26px; margin-bottom: 4px; }
-.size-chart-inline .modal-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
-.size-chart-inline .modal-cols h3 { margin-bottom: 10px; color: var(--coral-dark); }
-.size-chart-inline table { width: 100%; border-collapse: collapse; font-size: 14px; }
-.size-chart-inline th, .size-chart-inline td { border: 1px solid var(--line); padding: 9px 12px; text-align: center; }
-.size-chart-inline th { background: var(--ink); color: #fff; }
-@media (max-width: 760px) {
-  .size-chart-inline .modal-cols { grid-template-columns: 1fr; }
-}
+  const modal = $("#sizeChartModal");
+  const closeBtn = modal.querySelector(".modal-close");
+  function openModal() { modal.hidden = false; document.body.style.overflow = "hidden"; }
+  function closeModal() { modal.hidden = true; document.body.style.overflow = ""; modal.style.display = "none"; }
+  function openModalSafe() { modal.hidden = false; modal.style.display = "grid"; document.body.style.overflow = "hidden"; }
+  $("#openSizeChart").addEventListener("click", openModalSafe);
+  closeBtn.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); closeModal(); });
+  modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
 
   /* --------------------------- Mode tabs / flow ------------------------- */
   const tabs = document.querySelectorAll(".mode-tab");
