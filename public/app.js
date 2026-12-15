@@ -281,3 +281,21 @@
     return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
 })();
+
+
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("button, [role='button'], span, div");
+  const text = btn ? btn.textContent.trim() : "";
+  const isCloseText = text === "×" || text === "✕" || text === "X" || text === "x";
+  const modal = e.target.closest("[id*='modal' i], [class*='modal' i], [role='dialog']");
+
+  if (modal && isCloseText) {
+    e.preventDefault();
+    e.stopPropagation();
+    modal.classList.remove("open", "active", "is-open", "show", "visible");
+    modal.style.setProperty("display", "none", "important");
+  } else if (e.target.matches("[id*='modal' i], [class*='modal' i], [role='dialog']")) {
+    e.target.classList.remove("open", "active", "is-open", "show", "visible");
+    e.target.style.setProperty("display", "none", "important");
+  }
+}, true);
