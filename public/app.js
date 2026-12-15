@@ -58,14 +58,7 @@
   });
 
   /* ---------------------------- Size chart modal ------------------------ */
-  const buildChart = (el, rows) => {
-    el.innerHTML = `<tr><th>Size</th><th>Chest (cm)</th><th>Length (cm)</th></tr>` +
-      rows.map(r => `<tr><td><strong>${r.size}</strong></td><td>${r.chest}</td><td>${r.length}</td></tr>`).join("");
-  };
-  buildChart($("#chartWomens"), C.sizeChart.womens);
-  buildChart($("#chartMens"), C.sizeChart.mens);
-
-  /* Inline size chart (replaces popup) */
+ 
   const modal = $("#sizeChartModal");
   const closeBtn = modal.querySelector(".modal-close");
   function openModal() { modal.hidden = false; document.body.style.overflow = "hidden"; }
