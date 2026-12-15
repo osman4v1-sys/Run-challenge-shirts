@@ -64,12 +64,16 @@
   };
   buildChart($("#chartWomens"), C.sizeChart.womens);
   buildChart($("#chartMens"), C.sizeChart.mens);
+
   const modal = $("#sizeChartModal");
+  const closeBtn = modal.querySelector(".modal-close");
   function openModal() { modal.hidden = false; document.body.style.overflow = "hidden"; }
-  function closeModal() { modal.hidden = true; document.body.style.overflow = ""; }
-  $("#openSizeChart").addEventListener("click", openModal);
-  modal.addEventListener("click", (e) => { if (e.target === modal || e.target.closest("[data-close-modal]")) closeModal(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) closeModal(); });
+  function closeModal() { modal.hidden = true; document.body.style.overflow = ""; modal.style.display = "none"; }
+  function openModalSafe() { modal.hidden = false; modal.style.display = "grid"; document.body.style.overflow = "hidden"; }
+  $("#openSizeChart").addEventListener("click", openModalSafe);
+  closeBtn.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); closeModal(); });
+  modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
 
   /* --------------------------- Mode tabs / flow ------------------------- */
   const tabs = document.querySelectorAll(".mode-tab");
